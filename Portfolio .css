@@ -1,13 +1,17 @@
-
 :root {
-    --background: #090b12;
-    --surface: #121725;
-    --surface-light: #1b2334;
-    --white: #f5f6fa;
-    --muted: #9aa5b8;
-    --cyan: #68e4df;
-    --violet: #9d8cff;
-    --orange: #ffb36b;
+    --background: #08060f;
+    --surface: #14102a;
+    --surface-light: #1e1840;
+    --white: #fbf8ff;
+    --muted: #bdb6dc;
+    --cyan: #22f3e0;
+    --violet: #a66bff;
+    --pink: #ff4fa3;
+    --orange: #ffb347;
+
+    --font-display: 'Archivo Black', 'Poppins', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    --font-mono: 'DM Mono', monospace;
 }
 
 * {
@@ -24,7 +28,7 @@ html {
 body {
     background: var(--background);
     color: var(--white);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-body);
     overflow-x: hidden;
 }
 
@@ -37,9 +41,17 @@ button {
     font-family: inherit;
 }
 
+/* display font for every headline (Archivo Black has a single weight, so no faux-bold) */
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+}
+
 ::selection {
     background: var(--cyan);
-    color: #090b12;
+    color: #08060f;
 }
 
 
@@ -55,19 +67,20 @@ button {
     top: 0;
     z-index: 100;
 
-    background: rgba(9, 11, 18, 0.88);
+    background: rgba(8, 6, 15, 0.88);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
 .logo {
+    font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 800;
-    letter-spacing: -1px;
+    font-weight: 400;
+    letter-spacing: 0;
 }
 
 .logo span {
-    color: var(--cyan);
+    color: var(--pink);
 }
 
 .navbar nav {
@@ -125,10 +138,10 @@ button {
 }
 
 .hero h1 {
-    font-size: clamp(48px, 6vw, 82px);
-    line-height: 1.08;
-    letter-spacing: -4px;
-    font-weight: 800;
+    font-size: clamp(40px, 5.2vw, 72px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    font-weight: 400;
 }
 
 .gradient {
@@ -136,7 +149,7 @@ button {
         100deg,
         var(--cyan),
         var(--violet),
-        var(--orange)
+        var(--pink)
     );
 
     -webkit-background-clip: text;
@@ -166,16 +179,17 @@ button {
 .primary-button {
     display: inline-block;
     padding: 16px 23px;
-    background: var(--cyan);
-    color: #071014;
+    background: linear-gradient(100deg, var(--cyan), var(--violet));
+    color: #05040c;
     font-size: 12px;
     font-weight: 800;
+    letter-spacing: 0.5px;
     transition: 0.3s;
 }
 
 .primary-button:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 30px #68e4df44;
+    box-shadow: 0 10px 34px #a66bff66;
 }
 
 .secondary-button {
@@ -211,22 +225,22 @@ button {
     position: relative;
     background: radial-gradient(
         circle,
-        #203b4b,
-        #151a2c 60%,
+        #2b1a57,
+        #150f2e 60%,
         transparent 75%
     );
 }
 
 .visual-circle {
     position: absolute;
-    border: 1px solid #68e4df88;
+    border: 1px solid #22f3e088;
     border-radius: 50%;
 }
 
 .circle-one {
     width: 280px;
     height: 280px;
-    box-shadow: 0 0 50px #68e4df22;
+    box-shadow: 0 0 50px #22f3e022;
     animation: rotate 15s linear infinite;
 }
 
@@ -248,9 +262,9 @@ button {
     justify-content: center;
     flex-direction: column;
 
-    background: linear-gradient(135deg, #486c7c, #1b263b);
+    background: linear-gradient(135deg, #6a45c9, #1d1440);
     border: 1px solid #ffffff66;
-    box-shadow: 0 0 60px #68e4df33;
+    box-shadow: 0 0 60px #22f3e033;
     z-index: 2;
 }
 
@@ -269,7 +283,7 @@ button {
 
 .visual-center small {
     font-size: 6px;
-    color: #c6d4df;
+    color: #e0d4ff;
 }
 
 .floating-label {
@@ -316,9 +330,9 @@ button {
 
 .section-heading h2,
 .contact h2 {
-    font-size: clamp(35px, 4.5vw, 60px);
+    font-size: clamp(30px, 4vw, 52px);
     line-height: 1.2;
-    letter-spacing: -2px;
+    letter-spacing: -1px;
 }
 
 .section-subtitle {
@@ -330,7 +344,7 @@ button {
 
 
 .about {
-    background: #0e121c;
+    background: #0d0a1d;
 }
 
 .about-content {
@@ -362,7 +376,7 @@ button {
     position: relative;
     overflow: hidden;
     border: 1px solid #ffffff20;
-    background: linear-gradient(135deg, #172638, #10131f);
+    background: linear-gradient(135deg, #1d1640, #0f0b22);
     transition: 0.4s;
 }
 
@@ -376,7 +390,7 @@ button {
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    background: #10131f;
+    background: #0f0b22;
 }
 
 .project-poster {
@@ -385,7 +399,7 @@ button {
     min-height: 220px;
     overflow: hidden;
     border: 1px solid #ffffff20;
-    background: linear-gradient(135deg, #172638, #10131f);
+    background: linear-gradient(135deg, #1d1640, #0f0b22);
 }
 
 .project-cover {
@@ -405,7 +419,7 @@ button {
     position: absolute;
     inset: auto 0 0;
     height: 72px;
-    background: linear-gradient(transparent, rgba(9, 11, 18, 0.88));
+    background: linear-gradient(transparent, rgba(8, 6, 15, 0.88));
     pointer-events: none;
 }
 
@@ -441,12 +455,12 @@ button {
     padding: 0;
     overflow: hidden;
     border: 1px solid #ffffff30;
-    background: #0e121c;
+    background: #0d0a1d;
     color: var(--white);
 }
 
 .document-dialog::backdrop {
-    background: rgba(4, 6, 12, 0.82);
+    background: rgba(5, 3, 12, 0.85);
     backdrop-filter: blur(6px);
 }
 
@@ -750,7 +764,7 @@ button {
     border: 2px solid var(--cyan);
     border-top: none;
     border-radius: 0 0 40px 40px;
-    background: #68e4df22;
+    background: #22f3e022;
 }
 
 .project-arrow {
@@ -810,7 +824,7 @@ button {
 
 
 .skills {
-    background: #0e121c;
+    background: #0d0a1d;
 }
 
 .skills-grid {
@@ -829,6 +843,7 @@ button {
 .skill-box:hover {
     border-color: var(--cyan);
     transform: translateY(-5px);
+    box-shadow: 0 14px 40px #a66bff2e;
 }
 
 .skill-box > span {
@@ -852,11 +867,11 @@ button {
 
 .contact {
     text-align: center;
-    background: radial-gradient(ellipse at 50% 100%, #192a38, transparent 65%);
+    background: radial-gradient(ellipse at 50% 100%, #2a1450, transparent 65%);
 }
 
 .contact h2 {
-    font-size: clamp(38px, 5vw, 70px);
+    font-size: clamp(34px, 4.6vw, 62px);
 }
 
 .contact > p:not(.eyebrow) {
@@ -969,7 +984,7 @@ footer p {
         top: 70px;
         left: 0;
         right: 0;
-        background: #101521;
+        background: #120e26;
         padding: 30px 7%;
         flex-direction: column;
         align-items: flex-start;
@@ -1062,22 +1077,22 @@ footer p {
     padding: 14px 22px;
     border: 1px solid #ffffff25;
     background: transparent;
-    color: #9aa5b8;
-    font-family: 'Manrope', sans-serif;
+    color: #bdb6dc;
+    font-family: var(--font-body);
     font-size: 12px;
     cursor: pointer;
     transition: 0.3s;
 }
 
 .filter-btn:hover {
-    border-color: #68e4df;
-    color: #68e4df;
+    border-color: #22f3e0;
+    color: #22f3e0;
 }
 
 .filter-btn.active {
-    background: #68e4df;
-    border-color: #68e4df;
-    color: #090b12;
+    background: #22f3e0;
+    border-color: #22f3e0;
+    color: #08060f;
     font-weight: 800;
 }
 
@@ -1132,7 +1147,7 @@ footer p {
     border: 1px solid #ffffff25;
     background: var(--surface);
     color: var(--white);
-    font-family: 'Manrope', sans-serif;
+    font-family: var(--font-body);
     font-size: 12px;
     cursor: pointer;
 }
@@ -1236,5 +1251,126 @@ footer p {
 
     .resume-intro {
         grid-column: auto;
+    }
+}
+
+
+/* ===== Project category buttons: big, glowing, side by side ===== */
+.project-filters {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 18px;
+    margin-bottom: 50px;
+}
+
+.project-filters::before {
+    content: "CHOOSE A CATEGORY  ↓";
+    flex: 0 0 100%;
+    color: var(--cyan);
+    font: 11px var(--font-mono);
+    letter-spacing: 3px;
+}
+
+.filter-btn {
+    flex: 1 1 280px;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 26px 30px;
+    border: 2px solid transparent;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: 17px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+/* gradient outline + soft glow, one colour pair per button */
+.filter-btn[data-filter="design"] {
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(110deg, var(--pink), var(--violet)) border-box;
+    box-shadow: 0 0 26px #ff4fa338;
+    animation: filterPulseDesign 2.8s ease-in-out infinite;
+}
+
+.filter-btn[data-filter="development"] {
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        linear-gradient(110deg, var(--cyan), var(--violet)) border-box;
+    box-shadow: 0 0 26px #22f3e033;
+    animation: filterPulseDev 2.8s ease-in-out infinite 0.6s;
+}
+
+.filter-btn:hover {
+    transform: translateY(-6px);
+    color: var(--white);
+    border-color: transparent;
+}
+
+.filter-btn[data-filter="design"]:hover {
+    box-shadow: 0 14px 44px #ff4fa366;
+}
+
+.filter-btn[data-filter="development"]:hover {
+    box-shadow: 0 14px 44px #22f3e055;
+}
+
+/* little arrow that flips when a category is open */
+.filter-btn::after {
+    content: "▾";
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.filter-btn.active::after {
+    transform: rotate(180deg);
+}
+
+/* selected: filled with the gradient */
+.filter-btn.active {
+    border-color: transparent;
+    background-origin: border-box;
+    animation: none;
+    color: #05040c;
+    font-weight: 400;
+    transform: translateY(-3px);
+}
+
+.filter-btn[data-filter="design"].active {
+    background: linear-gradient(110deg, var(--pink), var(--violet));
+    box-shadow: 0 12px 44px #ff4fa370;
+}
+
+.filter-btn[data-filter="development"].active {
+    background: linear-gradient(110deg, var(--cyan), var(--violet));
+    box-shadow: 0 12px 44px #22f3e060;
+}
+
+@keyframes filterPulseDesign {
+    0%, 100% { box-shadow: 0 0 20px #ff4fa32e; }
+    50%      { box-shadow: 0 0 40px #ff4fa370; }
+}
+
+@keyframes filterPulseDev {
+    0%, 100% { box-shadow: 0 0 20px #22f3e029; }
+    50%      { box-shadow: 0 0 40px #22f3e066; }
+}
+
+@media (max-width: 600px) {
+    .project-filters {
+        gap: 12px;
+    }
+
+    .filter-btn {
+        flex: 1 1 100%;
+        max-width: none;
+        padding: 20px 18px;
+        font-size: 14px;
     }
 }
